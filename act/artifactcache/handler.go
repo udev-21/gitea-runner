@@ -156,8 +156,8 @@ func StartHandler(dir, outboundIP string, port uint16, internalSecret string, lo
 
 	sub, _ := fs.Sub(swaggerFS, "dist")
 	router := httprouter.New()
-  router.ServeFiles("/swagger/*filepath", http.FS(sub))
-  router.GET("/swagger.yaml", h.swagger)
+	router.ServeFiles("/swagger/*filepath", http.FS(sub))
+	router.GET("/swagger.yaml", h.swagger)
 	router.GET(apiPath+"/cache", h.bearerAuth(h.find))
 	router.POST(apiPath+"/caches", h.bearerAuth(h.reserve))
 	router.PATCH(apiPath+"/caches/:id", h.bearerAuth(h.upload))
@@ -877,7 +877,7 @@ func (h *Handler) swagger(w http.ResponseWriter, r *http.Request, _ httprouter.P
 		return
 	}
 	w.Header().Set("Content-Type", "text/yaml")
-	w.Write(data)
+	_, _ = w.Write(data)
 }
 
 func parseContentRange(s string) (int64, int64, error) {
